@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hangtag-gen"
+version = "0.1.0"
+description = "Generate print-ready hang tag and label PDFs from CSV/JSON, with sheet layout (ups) and wastage calculator."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["reportlab>=4.0"]
+keywords = ["hang tag", "label", "garment", "printing", "pdf", "barcode", "imposition"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+hangtag = "hangtag.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hangtag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
